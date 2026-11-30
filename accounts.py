@@ -16,12 +16,25 @@ def schema(db):
         "sessions(digest TEXT PRIMARY KEY, owner TEXT, expires BIGINT)",
         "catalog(id INTEGER PRIMARY KEY, body TEXT, revision INTEGER)",
         "revoked_arena(id TEXT PRIMARY KEY)",
+        "atlas_versions(id INTEGER PRIMARY KEY)",
         "attempts(login TEXT PRIMARY KEY, count INTEGER, since BIGINT)",
     ):
         db.execute("CREATE TABLE IF NOT EXISTS " + definition)
     if not db.execute("SELECT id FROM catalog WHERE id=1").fetchone():
         seed = Path(__file__).with_name("catalog.json").read_text()
         db.execute("INSERT INTO catalog VALUES (1,?,0)", (seed,))
+        db.execute("INSERT INTO atlas_versions VALUES (1)")
+    elif not db.execute("SELECT id FROM atlas_versions WHERE id=1").fetchone():
+        existing, rev = catalog(db)
+        next_id = 1 + max((q for w in existing for q in [*w.get("retired", []), *(a["id"] for a in w["quests"])]), default=-1)
+        for chapter in json.loads(Path(__file__).with_name("catalog.json").read_text())[6:]:
+            chapter["key"] = len(existing)
+            for quest in chapter["quests"]:
+                quest["id"] = next_id
+                next_id += 1
+            existing.append(chapter)
+        db.execute("UPDATE catalog SET body=?,revision=? WHERE id=1", (json.dumps(existing), rev+1))
+        db.execute("INSERT INTO atlas_versions VALUES (1)")
 
 
 def check(condition, message):
@@ -226,7 +239,7 @@ def account_action(db, data):
             else:
                 world = visible[wid]
             visual = data.get("visual", world["visual"])
-            check(type(visual) is int and 0 <= visual < 6, "Tema visual tidak tersedia.")
+            check(type(visual) is int and 0 <= visual < 10, "Tema visual tidak tersedia.")
             world.update(visual=visual,title=field(data.get("title"),100), theme=field(data.get("theme"),300))
         else:
             check(wid<len(visible), "Simpan map terlebih dahulu.")

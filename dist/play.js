@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id), panel=$('panel'), dialog=$('box'), main=$('main');
 const menu={studio:'Studio Guru',home:'Beranda',karakter:'Karakter',skin:'Perlengkapan',global:'Peringkat Global',map:'Peta',arena:'Lobi Multiplayer',quest:'Jurnal'};
-let user=null,pos=64;
+let user=null,pos=160,posY=330;
 function message(s,bad=false){const el=$('notice');if(el){el.textContent=s;el.className=bad?'warn notice':'success notice'}}
 function btn(label,action,cls=''){const b=document.createElement('button');b.type='button';b.textContent=label;b.className=cls;b.onclick=action;return b}
 function heading(tag,s){const h=document.createElement(tag);h.textContent=s;return h}
@@ -32,25 +32,11 @@ function portrait(i,gear=user?.gear||0,character=user?.character||0,accessory=us
   return c;
 }
 function show(title){panel.replaceChildren();let h=heading('h2',title);h.id='dialogTitle';panel.append(h);if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
-function view(){const route=location.hash.slice(1);return user&&(route!=='studio'||isTeacher)&&Object.hasOwn(menu,route)?route:'home'}
+function view(){const route=location.hash.slice(1);return user&&(!user.local||!['arena','global'].includes(route))&&(route!=='studio'||isTeacher)&&Object.hasOwn(menu,route)?route:'home'}
 function go(key){if(location.hash==='#'+key)render();else location.hash=key}
-function render(){const previousX=activeTrail?.pose().x; if(view()==='map' && activeTrail?.world===user?.world && previousX!=null)pos=previousX; activeTrail?.destroy();stopArena();const current=view();document.body.classList.toggle('guest',!user);$('nav').replaceChildren();for(const [key,label] of Object.entries(menu)){if(key==='studio'&&!isTeacher)continue;let b=btn(label,()=>go(key),key===current?'active':'');b.disabled=!user&&key!=='home';if(key===current)b.setAttribute('aria-current','page');$('nav').append(b)}
- $('playerInfo').textContent=user?user.name+' · ✦ '+(user.done.length*50+(user.arenaXP||0))+' XP':'Atlas bahasa Arab';main.replaceChildren();({global:globalBoard,studio,home,karakter,skin:equipmentView,map:mapView,quest:journal,arena:arenaView})[current]();let el=document.createElement('p');el.id='notice';el.setAttribute('role','status');main.append(el)}
-function home(){
- main.innerHTML=`<div class="villageGate">
-   <section class="villageScene"><h1><img src="./nahwuquest-title.png" alt="NahwuQuest"></h1>
-   <p class="worldName">Desa Alif</p></section>
-   <div class="gatePanel"><section id="login"></section><section id="continue"></section></div>
- </div>`;
- const area=$('login'),side=$('continue');
- if(!user){authHome(area,side);return}
- area.append(heading('h2','Selamat datang, '+user.name),heading('p',user.done.filter(id=>lessons[id]).length+' dari '+lessons.filter(Boolean).length+' quest selesai'),btn('Jelajahi map →',()=>go('map'),'gold'),btn('Masuk lobi',()=>go('arena')),btn('Keluar akun',logout));
- if(isTeacher)area.append(btn('Buka Studio Guru',()=>go('studio')));
- side.append(heading('h2','Lanjutkan quest'));const id=Object.keys(user.steps).map(Number).find(i=>user.steps[i]>0)??lessons.findIndex((a,i)=>a&&!user.done.includes(i));if(id>=0)side.append(heading('p',lessons[id][0]+' · '+worlds.find(w=>w.quests.some(q=>q.id===id)).title),btn('Buka quest',()=>lesson(id)));else if(!worlds.some(w=>w.quests.length))side.append(heading('p','Belum ada quest yang tersedia.'));else side.append(heading('p','Semua quest telah selesai. Kamu bisa mengulang latihan melalui jurnal.'))}
-function karakter(){main.innerHTML='<span class="label">PROFIL PEMAIN</span><h1>Tampilan Karakter</h1><div class="twocol"><section class="bigSkin" id="look"></section><section class="box"><h2>Nama karakter</h2><p>Nama ini tampil di atas karaktermu saat menjelajah.</p><form id="rename"><label>Nama panggilan<br><input id="newName" required maxlength="24"></label><button class="gold">Simpan nama</button></form></section></div>';
- $('look').append(portrait(user.skin),heading('h2',user.name),heading('p',characters[user.character||0].slice(0,2).join(' · ')),heading('p',outfits[user.skin]),heading('p',items[user.gear||0][0]+' · '+accessories[user.accessory||0]),rankBadge(user.arenaRank),heading('small',(user.arenaRP||0)+' RP'),btn('Peringkat Global',()=>go('global')),btn('Atur penampilan',()=>go('skin')));$('newName').value=user.name;
- $('look').append(heading('small','ID akun · '+user.id));
- $('rename').onsubmit=async e=>{e.preventDefault();if(await save(p=>p.name=$('newName').value.trim())){render();message('Nama karakter berhasil disimpan.')}}}
+function render(){const previous=activeTrail?.pose(); if(view()==='map' && activeTrail?.world===user?.world && previous){pos=previous.x;posY=previous.y} activeTrail?.destroy();stopArena();const current=view();document.body.classList.toggle('guest',!user);$('nav').replaceChildren();for(const [key,label] of Object.entries(menu)){if(key==='studio'&&!isTeacher || (!user||user.local)&&['arena','global'].includes(key))continue;const b=btn(label,()=>openRoute(key),key===current?'active':'');if(key===current)b.setAttribute('aria-current','page');$('nav').append(b)}
+ $('accountButton').textContent=user&&!user.local?'Keluar akun':'Masuk akun';$('accountButton').onclick=user&&!user.local?logout:accountDialog;
+ $('playerInfo').textContent=user?user.name+' · '+(user.done.length*50+(user.arenaXP||0))+' XP':'';main.replaceChildren();({global:globalBoard,studio,home,karakter,skin:equipmentView,map:mapView,quest:journal,arena:arenaView})[current]();let el=document.createElement('p');el.id='notice';el.setAttribute('role','status');main.append(el)}
 function wardrobeGroups(){
   return [
     {key:'character',title:'Karakter',names:characters.map(c=>c[0]),needs:characters.map(()=>0)},
@@ -113,9 +99,9 @@ function mapView(){
   if(!world){main.append(heading('h1','Map'),heading('p','Guru belum menambahkan map.'));return}
   main.append(heading('h1',world.title),heading('p',world.theme));
   const nav=document.createElement('nav');nav.className='atlas';main.append(nav);
-  worlds.forEach((m,k)=>{const button=btn(m.title,async()=>{if(await save(p=>p.world=k)){pos=64;render()}});button.setAttribute('aria-current',k===w);nav.append(button)});
-  main.append(heading('p','Berjalan dengan ← → atau A/D, lompat dengan ↑ atau Spasi. Tekan E di dekat lokasi untuk mengambil quest.'));
-  const trail=explore(main,{theme:world.visual,name:world.title,skin:user.skin,initial:pos,stops:world.quests.map(q=>q.lesson[0]),enter:j=>lesson(world.quests[j].id)});
+  worlds.forEach((m,k)=>{const button=btn(m.title,async()=>{if(await save(p=>p.world=k)){pos=160;posY=330;render()}});button.setAttribute('aria-current',k===w);nav.append(button)});
+  main.append(heading('p','Berjalan dengan WASD atau tombol panah. Ketuk tanah untuk berjalan ke tujuan, lalu tekan E atau Ambil quest di dekat penanda.'));
+  const trail=journey(main,{theme:world.visual,name:world.title,skin:user.skin,initial:pos,initialY:posY,stops:world.quests.map(q=>q.lesson[0]),enter:j=>lesson(world.quests[j].id)});
   trail.world=w;
   const list=document.createElement('div');list.className='cards';main.append(list);
   world.quests.forEach((q,j)=>{const button=btn('',()=>trail.goto(j),'card');button.append(heading('small',siteAt(world.visual,j)[0]),heading('h3',q.lesson[0]),heading('small',status(q.id)));list.append(button)});

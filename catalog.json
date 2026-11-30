@@ -144,7 +144,9 @@
           ]
         ]
       }
-    ]
+    ],
+    "key": 0,
+    "visual": 0
   },
   {
     "title": "Pasar Kalimat",
@@ -291,7 +293,9 @@
           ]
         ]
       }
-    ]
+    ],
+    "key": 1,
+    "visual": 1
   },
   {
     "title": "Oasis Isyarah",
@@ -438,7 +442,9 @@
           ]
         ]
       }
-    ]
+    ],
+    "key": 2,
+    "visual": 2
   },
   {
     "title": "Kebun Sifat",
@@ -585,7 +591,9 @@
           ]
         ]
       }
-    ]
+    ],
+    "key": 3,
+    "visual": 3
   },
   {
     "title": "Pelabuhan Waktu",
@@ -732,7 +740,9 @@
           ]
         ]
       }
-    ]
+    ],
+    "key": 4,
+    "visual": 4
   },
   {
     "title": "Menara I’rab",
@@ -879,6 +889,352 @@
           ]
         ]
       }
-    ]
+    ],
+    "key": 5,
+    "visual": 5
+  },
+  {
+    "title": "Kota Madinah",
+    "theme": "Menjelajahi pola kalimat nominal",
+    "visual": 6,
+    "quests": [
+      {
+        "id": 18,
+        "lesson": [
+          "Catatan alun-alun",
+          "الْمَيْدَانُ وَاسِعٌ",
+          "Alun-alun itu luas.",
+          "Dalam jumlah ismiyyah, mubtada menjadi pokok pembicaraan dan khabar menerangkannya.",
+          ""
+        ],
+        "questions": [
+          [
+            "Manakah khabarnya?",
+            "وَاسِعٌ",
+            "الْمَيْدَانُ",
+            "الـ",
+            "Dalam jumlah ismiyyah, mubtada menjadi pokok pembicaraan dan khabar menerangkannya."
+          ],
+          [
+            "Apa fungsi الْمَيْدَانُ?",
+            "Mubtada",
+            "Khabar",
+            "Fa’il",
+            "Jawaban yang tepat adalah Mubtada."
+          ]
+        ]
+      },
+      {
+        "id": 19,
+        "lesson": [
+          "Menara kembar",
+          "الْبُرْجَانِ عَالِيَانِ",
+          "Kedua menara itu tinggi.",
+          "Isim mutsanna menunjukkan dua. Dalam keadaan rafa’, akhirannya ـَانِ.",
+          ""
+        ],
+        "questions": [
+          [
+            "Berapa menara yang dibicarakan?",
+            "Dua",
+            "Satu",
+            "Tiga atau lebih",
+            "Isim mutsanna menunjukkan dua. Dalam keadaan rafa’, akhirannya ـَانِ."
+          ],
+          [
+            "Bagaimana bentuk rafa’ untuk dua buku?",
+            "كِتَابَانِ",
+            "كِتَابَيْنِ",
+            "كُتُبٌ",
+            "Jawaban yang tepat adalah كِتَابَانِ."
+          ]
+        ]
+      },
+      {
+        "id": 20,
+        "lesson": [
+          "Surat para penjaga",
+          "الْحُرَّاسُ حَاضِرُونَ",
+          "Para penjaga itu hadir.",
+          "حَاضِرُونَ adalah jamak mudzakkar salim. Pada posisi khabar ini, tanda rafa’nya ialah waw.",
+          ""
+        ],
+        "questions": [
+          [
+            "Apa tanda rafa’ حَاضِرُونَ?",
+            "Waw",
+            "Alif",
+            "Ya",
+            "حَاضِرُونَ adalah jamak mudzakkar salim. Pada posisi khabar ini, tanda rafa’nya ialah waw."
+          ],
+          [
+            "Apa bentuk tunggal حَاضِرُونَ?",
+            "حَاضِرٌ",
+            "حَاضِرَانِ",
+            "حَاضِرَاتٌ",
+            "Jawaban yang tepat adalah حَاضِرٌ."
+          ]
+        ]
+      }
+    ],
+    "key": 6
+  },
+  {
+    "title": "Gua Kristal",
+    "theme": "Membaca arah dan hubungan antarkata",
+    "visual": 7,
+    "quests": [
+      {
+        "id": 21,
+        "lesson": [
+          "Cahaya di dalam gua",
+          "النُّورُ فِي الْكَهْفِ",
+          "Cahaya itu ada di dalam gua.",
+          "Huruf jar فِي membuat isim sesudahnya majrur.",
+          ""
+        ],
+        "questions": [
+          [
+            "Kata mana yang majrur?",
+            "الْكَهْفِ",
+            "فِي",
+            "النُّورُ",
+            "Huruf jar فِي membuat isim sesudahnya majrur."
+          ],
+          [
+            "Mengapa akhir الْكَهْفِ berkasrah?",
+            "Didahului huruf jar",
+            "Menjadi mubtada",
+            "Menjadi fa’il",
+            "Jawaban yang tepat adalah Didahului huruf jar."
+          ]
+        ]
+      },
+      {
+        "id": 22,
+        "lesson": [
+          "Jejak dari mata air",
+          "خَرَجْتُ مِنَ الْكَهْفِ",
+          "Aku keluar dari gua.",
+          "مِنْ menunjukkan asal. Akhiran تُ pada خَرَجْتُ menunjukkan pelaku orang pertama tunggal.",
+          ""
+        ],
+        "questions": [
+          [
+            "Siapa yang keluar?",
+            "Aku",
+            "Kamu",
+            "Mereka",
+            "مِنْ menunjukkan asal. Akhiran تُ pada خَرَجْتُ menunjukkan pelaku orang pertama tunggal."
+          ],
+          [
+            "Huruf apa yang menyatakan asal?",
+            "مِنْ",
+            "إِلَى",
+            "فِي",
+            "Jawaban yang tepat adalah مِنْ."
+          ]
+        ]
+      },
+      {
+        "id": 23,
+        "lesson": [
+          "Rahasia lentera",
+          "مِصْبَاحُ الْحَارِسِ مُضِيءٌ",
+          "Lentera penjaga itu bercahaya.",
+          "Dalam idhafah, kata kedua menjadi mudhaf ilaih dan berstatus majrur.",
+          ""
+        ],
+        "questions": [
+          [
+            "Apa mudhaf ilaihnya?",
+            "الْحَارِسِ",
+            "مِصْبَاحُ",
+            "مُضِيءٌ",
+            "Dalam idhafah, kata kedua menjadi mudhaf ilaih dan berstatus majrur."
+          ],
+          [
+            "Kata mana menjelaskan keadaan lentera?",
+            "مُضِيءٌ",
+            "الْحَارِسِ",
+            "مِصْبَاحُ",
+            "Jawaban yang tepat adalah مُضِيءٌ."
+          ]
+        ]
+      }
+    ],
+    "key": 7
+  },
+  {
+    "title": "Lembah Embun",
+    "theme": "Menemukan keterangan waktu dan tempat",
+    "visual": 8,
+    "quests": [
+      {
+        "id": 24,
+        "lesson": [
+          "Di bawah pohon",
+          "جَلَسْتُ تَحْتَ الشَّجَرَةِ",
+          "Aku duduk di bawah pohon.",
+          "تَحْتَ merupakan zharaf makan yang menunjukkan tempat.",
+          ""
+        ],
+        "questions": [
+          [
+            "Apa makna تَحْتَ?",
+            "Di bawah",
+            "Di atas",
+            "Di belakang",
+            "تَحْتَ merupakan zharaf makan yang menunjukkan tempat."
+          ],
+          [
+            "Pertanyaan mana yang dijawab تَحْتَ الشَّجَرَةِ?",
+            "Di mana?",
+            "Kapan?",
+            "Siapa?",
+            "Jawaban yang tepat adalah Di mana?."
+          ]
+        ]
+      },
+      {
+        "id": 25,
+        "lesson": [
+          "Perjalanan pagi",
+          "سَافَرْنَا صَبَاحًا",
+          "Kami bepergian pada pagi hari.",
+          "صَبَاحًا adalah zharaf zaman yang menunjukkan waktu terjadinya perbuatan.",
+          ""
+        ],
+        "questions": [
+          [
+            "Apa fungsi صَبَاحًا?",
+            "Keterangan waktu",
+            "Keterangan tempat",
+            "Objek",
+            "صَبَاحًا adalah zharaf zaman yang menunjukkan waktu terjadinya perbuatan."
+          ],
+          [
+            "Akhiran نَا pada سَافَرْنَا menunjukkan siapa?",
+            "Kami",
+            "Aku",
+            "Dia",
+            "Jawaban yang tepat adalah Kami."
+          ]
+        ]
+      },
+      {
+        "id": 26,
+        "lesson": [
+          "Di depan gerbang",
+          "وَقَفَ الْمُرْشِدُ أَمَامَ الْبَابِ",
+          "Pemandu berdiri di depan pintu.",
+          "أَمَامَ menunjukkan posisi. Kata الْبَابِ menjelaskan benda yang dijadikan acuan.",
+          ""
+        ],
+        "questions": [
+          [
+            "Siapa yang berdiri?",
+            "الْمُرْشِدُ",
+            "الْبَابِ",
+            "أَمَامَ",
+            "أَمَامَ menunjukkan posisi. Kata الْبَابِ menjelaskan benda yang dijadikan acuan."
+          ],
+          [
+            "Apa posisi pintu dalam susunan أَمَامَ الْبَابِ?",
+            "Mudhaf ilaih",
+            "Fa’il",
+            "Mubtada",
+            "Jawaban yang tepat adalah Mudhaf ilaih."
+          ]
+        ]
+      }
+    ],
+    "key": 8
+  },
+  {
+    "title": "Dungeon Naskah",
+    "theme": "Memecahkan segel perubahan i’rab",
+    "visual": 9,
+    "quests": [
+      {
+        "id": 27,
+        "lesson": [
+          "Segel inna",
+          "إِنَّ الْبَابَ مَفْتُوحٌ",
+          "Sesungguhnya pintu itu terbuka.",
+          "إِنَّ menashabkan isimnya dan merafa’kan khabarnya.",
+          ""
+        ],
+        "questions": [
+          [
+            "Apa isim إِنَّ dalam kalimat ini?",
+            "الْبَابَ",
+            "مَفْتُوحٌ",
+            "إِنَّ",
+            "إِنَّ menashabkan isimnya dan merafa’kan khabarnya."
+          ],
+          [
+            "Apa keadaan khabar إِنَّ?",
+            "Marfu’",
+            "Manshub",
+            "Majrur",
+            "Jawaban yang tepat adalah Marfu’."
+          ]
+        ]
+      },
+      {
+        "id": 28,
+        "lesson": [
+          "Arsip masa lalu",
+          "كَانَ الْمَمَرُّ ضَيِّقًا",
+          "Lorong itu dahulu sempit.",
+          "كَانَ merafa’kan isimnya dan menashabkan khabarnya.",
+          ""
+        ],
+        "questions": [
+          [
+            "Apa khabar كَانَ?",
+            "ضَيِّقًا",
+            "الْمَمَرُّ",
+            "كَانَ",
+            "كَانَ merafa’kan isimnya dan menashabkan khabarnya."
+          ],
+          [
+            "Bagaimana i’rab الْمَمَرُّ?",
+            "Marfu’",
+            "Manshub",
+            "Majzum",
+            "Jawaban yang tepat adalah Marfu’."
+          ]
+        ]
+      },
+      {
+        "id": 29,
+        "lesson": [
+          "Kunci terakhir",
+          "لَمْ يَفْتَحْ زَيْدٌ الْبَابَ",
+          "Zaid tidak membuka pintu itu.",
+          "لَمْ menjazmkan fi’il mudhari’ dan meniadakan perbuatan pada masa lampau.",
+          ""
+        ],
+        "questions": [
+          [
+            "Apa tanda jazm يَفْتَحْ?",
+            "Sukun",
+            "Dhammah",
+            "Kasrah",
+            "لَمْ menjazmkan fi’il mudhari’ dan meniadakan perbuatan pada masa lampau."
+          ],
+          [
+            "Apa fungsi الْبَابَ?",
+            "Maf’ul bih",
+            "Fa’il",
+            "Huruf jar",
+            "Jawaban yang tepat adalah Maf’ul bih."
+          ]
+        ]
+      }
+    ],
+    "key": 9
   }
 ]

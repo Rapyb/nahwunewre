@@ -71,8 +71,8 @@ function arenaView() {
       if(r && r.phase!=='result'){
         const me=r.members.find(p=>p.me);
         mapHost.append(heading('h2',r.arenaMap?.title??(r.quest==='jumlah'?'Lintasan kebun kurma':'Lintasan desa kitab')),
-          heading('p','← → untuk berjalan, ↑ untuk lompat. Saat balapan, kunjungi lima lokasi sesuai urutan dan tekan E atau Ambil.'));
-        trail=explore(mapHost,{name:r.code,theme:roomTheme(r),skin:user.skin,initial:me.x,
+          heading('p','Gunakan WASD atau keempat tombol panah untuk berjalan. Saat balapan, kunjungi lima lokasi sesuai urutan dan tekan E atau Ambil.'));
+        trail=journey(mapHost,{name:r.code,theme:roomTheme(r),skin:user.skin,initial:me.x,initialY:me.y,positions:r.stops,
           stops:Array.from({length:5},(_,i)=>'Pos '+(i+1)+' · '+siteAt(roomTheme(r),i)[0]),
           allowed:i=>current?.phase==='race'&&!!current?.question&&current.members.find(p=>p.me).step===i,
           enter:i=>{opened=i;modalState='';arenaQuestion()}});
@@ -80,7 +80,7 @@ function arenaView() {
     }
     if(trail){trail.sync(r.members);trail.mark(r.phase==='race'?r.members.find(p=>p.me).step:-1)}
     if(opened>=0)arenaQuestion();
-    const signature=JSON.stringify(r?[{...r,members:r.members.map(({x,jump,skin,...m})=>m)},count,retry]:data.rooms);
+    const signature=JSON.stringify(r?[{...r,members:r.members.map(({x,y,jump,skin,...m})=>m)},count,retry]:data.rooms);
     const clock=$('arenaClock');
     if(clock) clock.textContent='Sisa waktu '+remaining+' detik';
     if(last===signature) return;

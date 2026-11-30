@@ -36,7 +36,7 @@ function clearSession() {
 }
 function accept(data) {
   session = data.session; user = data.profile; isTeacher = data.teacher;
-  revision = data.revision; setCatalog(data); pos = 18; render();
+  revision = data.revision; setCatalog(data); pos = 160; posY=330; if(dialog.open)dialog.close(); render();
 }
 async function save(change) {
   if (saving) { message('Sedang menyimpan. Coba lagi sebentar.', true); return false; }
@@ -46,6 +46,7 @@ async function save(change) {
     const fresh = JSON.parse(JSON.stringify(user));
     change(fresh);
     fresh.worldKey=worlds[fresh.world]?.key??null;
+    if(fresh.local){localStorage.setItem(localKey,JSON.stringify(fresh));user=fresh;return true}
     const result = await requestAccount('save', {profile:fresh, revision, version});
     if (session !== ownerSession) return false;
     revision = result.revision; user = fresh; return true;
@@ -99,7 +100,7 @@ function authHome(area, side, register=false) {
       sessionStorage.setItem(sessionKey,data.session);
       if(remember.checked)localStorage.setItem(sessionKey,data.session);else localStorage.removeItem(sessionKey);
       accept(data);message('Selamat datang, '+user.name+'.');
-    } catch(err){message(err.message,true)} finally {submit.disabled=false}
+    } catch(err){let note=area.querySelector('[role=status]');if(!note){note=heading('p','');note.setAttribute('role','status');area.append(note)}note.textContent=err.message} finally {submit.disabled=false}
   };
 }
 async function logout() {
@@ -109,6 +110,6 @@ async function boot() {
   try {
     session=sessionStorage.getItem(sessionKey)||localStorage.getItem(sessionKey)||'';
     if(session){main.textContent='Memuat progres…';accept(await requestAccount('resume'))}
-    else render();
+    else {if(localStorage.getItem(localKey))startLocal();render()}
   } catch(err){render();message(err.message,true)}
 }

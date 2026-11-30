@@ -33,7 +33,7 @@ QUESTS = {
         ("Pilih fi‘il amr.", "اُكْتُبْ", "كَتَبَ", "يَكْتُبُ"),
     ],
 }
-RACE_STOPS = (214, 642, 1070, 1498, 1926)
+RACE_STOPS = [(400, 340), (835, 775), (1270, 1190), (1705, 340), (2140, 775)]
 TIERS = [(0, "Perunggu"), (60, "Perak"), (150, "Emas"), (300, "Safir"), (600, "Master")]
 def rank(points):
     return next(name for threshold, name in reversed(TIERS) if points >= threshold)
@@ -79,7 +79,7 @@ def api(db, data):
     pose = data.get("pose")
     if room and code == data.get("code") and isinstance(pose, dict):
         member = room["members"][key]
-        for field, maximum in (("x",2140), ("jump",10**9), ("skin",31), ("accessory",15), ("gear",27), ("character",11)):
+        for field, maximum in (("x",2400), ("y",1560), ("jump",10**9), ("skin",31), ("accessory",15), ("gear",27), ("character",11)):
             value = pose.get(field)
             if type(value) is int and 0 <= value <= maximum:
                 member[field] = value
@@ -122,7 +122,8 @@ def api(db, data):
             require(room["phase"] == "waiting" and key == next(iter(members)) and len(members)>=2 and all(v["ready"] for v in members.values()), "Minimal dua pemain dan semua harus siap.")
             room.update(phase="race",start=now+4,questions=[])
             for member in members.values():
-                member["x"] = 64
+                member["x"] = 160
+                member["y"] = 330
             for prompt,correct,*others in random.sample(QUESTS[room["quest"]],5):
                 choices=[correct,*others]
                 random.shuffle(choices)
@@ -131,7 +132,9 @@ def api(db, data):
             require(room["phase"] == "race" and now >= room["start"] and not p["place"], "Lomba belum aktif atau sudah selesai.")
             require(p["step"] == data.get("step"), "Progres soal sudah berubah.")
             require(now >= p.get("retry",0), "Tunggu sebentar sebelum menjawab lagi.")
-            require(abs(p.get("x",64)-RACE_STOPS[p["step"]]) <= 76, "Dekati pos soal terlebih dahulu.")
+            px, py = RACE_STOPS[p["step"]]
+            distance_squared = (p.get("x",160)-px)**2 + (p.get("y",330)-py)**2
+            require(distance_squared <= 93**2, "Dekati pos soal terlebih dahulu.")
             q = room["questions"][p["step"]]
             if q["correct"] == data.get("choice"):
                 p["step"] += 1
@@ -159,8 +162,8 @@ def api(db, data):
         p=members[key]
         marks=",".join("?" for _ in members)
         ranks={pid:rank(points) for pid,points in db.execute(f"SELECT id,rp FROM players WHERE id IN ({marks})",tuple(members))}
-        result["room"]=dict(code=code,arenaMap=room.get("arenaMap"),phase=room["phase"],quest=room["quest"],start=room["start"],host=key==next(iter(members)),members=[
-            {**{f:v[f] for f in ("name","ready","step","place","elapsed","left")}, "rank":ranks.get(k,"Perunggu"),"accessory":v.get("accessory",0),"character":v.get("character",0),"gear":v.get("gear",0),"avatar":k[:16],"x":v.get("x",64),"jump":v.get("jump",0),"skin":v.get("skin",0),"me":k==key,"host":i==0,"reward":rewards(v["place"])} for i,(k,v) in enumerate(members.items())],retry=p.get("retry",0))
+        result["room"]=dict(stops=RACE_STOPS,code=code,arenaMap=room.get("arenaMap"),phase=room["phase"],quest=room["quest"],start=room["start"],host=key==next(iter(members)),members=[
+            {**{f:v[f] for f in ("name","ready","step","place","elapsed","left")}, "rank":ranks.get(k,"Perunggu"),"accessory":v.get("accessory",0),"character":v.get("character",0),"gear":v.get("gear",0),"avatar":k[:16],"x":v.get("x",160),"y":v.get("y",330),"jump":v.get("jump",0),"skin":v.get("skin",0),"me":k==key,"host":i==0,"reward":rewards(v["place"])} for i,(k,v) in enumerate(members.items())],retry=p.get("retry",0))
         if room["phase"]=="race" and now>=room["start"] and not p["place"]:
             q=room["questions"][p["step"]]
             result["room"]["question"]={f:q[f] for f in ("prompt","choices")}

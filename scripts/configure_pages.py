@@ -5,6 +5,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 base = os.environ.get("ARENA_BACKEND_URL", "").strip().rstrip("/")
+if not base:
+    print("Mode solo tersedia. Isi ARENA_BACKEND_URL untuk mengaktifkan akun dan arena.")
+    raise SystemExit(0)
 url = urlsplit(base)
 if (url.scheme != "https" or not url.hostname or url.netloc != url.hostname
         or url.path or url.query or url.fragment):

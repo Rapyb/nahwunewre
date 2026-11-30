@@ -1,5 +1,5 @@
 'use strict';
-const visualThemes=['Desa','Pasar','Oasis','Kebun','Pelabuhan','Benteng'];
+const visualThemes=['Desa','Pasar','Oasis','Kebun','Pelabuhan','Benteng','Kota','Gua','Lembah','Dungeon'];
 const regionSites=[
   [['Rumah penyalin','house'],['Sumur desa','well'],['Balai musyawarah','pavilion'],['Rak naskah desa','shelf'],['Gerbang desa','gate']],
   [['Lapak rempah','spices'],['Kios kain','cloth'],['Timbangan saudagar','scale']],
@@ -8,6 +8,7 @@ const regionSites=[
   [['Perahu layar','boat'],['Gudang dermaga','warehouse'],['Mercusuar','beacon']],
   [['Gerbang benteng','gate'],['Ruang naskah','shelf'],['Menara pengamatan','tower']]
 ];
+regionSites.push([['Alun-alun','pavilion'],['Menara jam','tower'],['Pos penjaga','gate']],[['Galeri kristal','spring'],['Mata air','well'],['Lorong lentera','beacon']],[['Pohon tua','palm'],['Pondok fajar','nursery'],['Gerbang lembah','gate']],[['Gerbang segel','gate'],['Arsip bawah tanah','shelf'],['Ruang kunci','tower']]);
 function siteAt(theme,index){const row=regionSites[theme];return row[index%row.length]}
 const barriers=[
   ['batu jalan','rock'],['peti dagangan','crate'],['batu pasir','sand'],

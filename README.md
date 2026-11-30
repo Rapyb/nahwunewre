@@ -1,10 +1,16 @@
-# NahwuQuest — Atlas Nahwu dan Studio Guru
+# NahwuQuest — Kronik Sang Petualang
+
+Pilih **Mulai petualangan** untuk langsung menjelajah dalam mode solo. Progres solo disimpan pada browser dan alamat situs yang sama. Tombol **Masuk akun** membuka layanan akun kelas, arena, serta peringkat bersama. Progres solo dan progres akun disimpan terpisah.
+
+Atlas memuat 30 quest di 10 wilayah. Empat wilayah baru adalah Kota Madinah, Gua Kristal, Lembah Embun, dan Dungeon Naskah. Buku Karakter menampilkan kisah karakter, pakaian aktif, dan progres.
+
+Untuk mencoba secara lokal, jalankan `python3 server.py` di folder ini dan buka `http://localhost:8000`. Mode solo juga bisa dijalankan dengan membuka `dist/index.html` melalui server berkas statis.
 
 ## Koleksi Desa Alif
 Di Perlengkapan, buka tab Aksesori atau Benda genggam untuk mencoba setiap item pada karakter sendiri. Topeng Rubah Senja tersedia dari awal. Tongkat Pendar, Topeng Burung Hantu, Sayap Naga Bara, Katana Gerhana, dan Excalibur terbuka setelah masing-masing 1, 3, 4, 6, dan 8 quest berbeda. Satu karakter dapat memakai satu aksesori dan satu benda genggam sekaligus.
 
 ## Mulai bermain
-Buka layar masuk → Daftar akun. Pilih nama pengguna untuk masuk, kata sandi minimal 8 karakter, dan nama karakter yang tampil di game. Pilihan **Tetap masuk di perangkat ini** menyimpan sesi hingga 30 hari. Di komputer bersama gunakan **Keluar akun** setelah bermain. Masuk kembali dengan nama pengguna dan kata sandi yang sama dari perangkat lain untuk melanjutkan. Mengganti nama karakter tidak mengubah nama pengguna.
+Pilih Masuk akun → Daftar akun. Pilih nama pengguna untuk masuk, kata sandi minimal 8 karakter, dan nama karakter yang tampil di game. Pilihan **Tetap masuk di perangkat ini** menyimpan sesi hingga 30 hari. Di komputer bersama gunakan **Keluar akun** setelah bermain. Masuk kembali dengan nama pengguna dan kata sandi yang sama dari perangkat lain untuk melanjutkan. Mengganti nama karakter tidak mengubah nama pengguna.
 
 ## Membawa data lama
 Daftar dari browser, perangkat, dan alamat situs tempat profil lama dimainkan. Pada formulir Daftar pilih **Progres awal → Impor profil lokal**. Periksa nama karakter, lalu daftar. Quest, langkah latihan, skin, wilayah, dan identitas arena lama yang tersedia ikut dibawa. Rank lama membutuhkan database arena yang sama. Profil lama tanpa password adalah data lokal yang dapat dipilih oleh pengguna perangkat tersebut. Impor dilakukan ketika membuat akun.
@@ -16,13 +22,13 @@ Daftar dari browser, perangkat, dan alamat situs tempat profil lama dimainkan. P
 
 ## Deploy dari GitHub ke Vercel
 1. Ekstrak ZIP. Commit **isinya** ke root repositori GitHub pada branch `main`. Pastikan `api/arena.py`, `dist/`, `server.py`, `requirements.txt`, `vercel.json`, `accounts.py`, `catalog.json`, dan `.github/workflows/pages.yml` ada di repositori.
-2. Siapkan database PostgreSQL persisten (misalnya Neon). Salin **pooled connection string** dengan TLS dari provider. Role database perlu izin membuat schema dan tabel pada database ini. Arena membuat schema `nahwuquest` saat permintaan pertama.
+2. Mode solo sudah dapat diterbitkan langsung. Untuk akun, Studio Guru, dan arena bersama, siapkan database PostgreSQL persisten (misalnya Neon). Salin **pooled connection string** dengan TLS dari provider. Role database perlu izin membuat schema dan tabel pada database ini. Arena membuat schema `nahwuquest` saat permintaan pertama.
 3. Di Vercel, pilih **Add New → Project**, impor repositori, gunakan root proyek dan preset **Other**. Tambahkan environment variable `DATABASE_URL` untuk **Production** berisi connection string tadi. Simpan kredensial hanya di Vercel. Klik **Deploy**. Jika variabel diubah setelah deploy, pilih **Redeploy**.
 4. Buka domain produksi, daftar atau masuk dengan kata sandi, lalu buka **Lobi Multiplayer**. Pastikan tombol **Buat ruangan** muncul dan ruangan bisa dibuat. Gunakan domain produksi yang dapat diakses pemain tanpa login Vercel. Setiap push berikutnya ke branch produksi memicu deployment melalui integrasi GitHub Vercel.
 
 ## Publikasikan juga ke GitHub Pages
 1. Di repositori GitHub pilih **Settings → Pages → Source → GitHub Actions**.
-2. Di **Settings → Secrets and variables → Actions → Variables**, buat **repository variable** bernama `ARENA_BACKEND_URL`. Isi dengan origin publik deployment Vercel, misalnya `https://nama-proyek.vercel.app`. Ganti contoh dengan domain milikmu, tanpa path atau `/api/arena`. Nilainya menjadi bagian dari frontend publik.
+2. Untuk menghubungkan akun dan multiplayer, di **Settings → Secrets and variables → Actions → Variables**, buat **repository variable** bernama `ARENA_BACKEND_URL`. Isi dengan origin publik deployment Vercel, misalnya `https://nama-proyek.vercel.app`. Ganti contoh dengan domain milikmu, tanpa path atau `/api/arena`. Nilainya menjadi bagian dari frontend publik.
 3. Pilih **Actions → Publikasikan NahwuQuest → Run workflow** dari branch `main`. Push berikutnya ke `main` juga menerbitkan perubahan. Setelah mengganti variabel, jalankan workflow lagi.
 4. Buka URL dari **Settings → Pages**. Untuk mengecek kedua deployment, buat ruangan di Vercel, lalu masuk dari Pages dengan profil kedua menggunakan kode yang sama. Selesaikan balapan dan cek XP serta rank di kedua layar.
 
@@ -36,14 +42,16 @@ Buat ruangan Sprint I‘rāb atau Reli Susun Kalimat. Teman bergabung lewat daft
 Muat ulang halaman lobi untuk melanjutkan balapan pada browser dan profil yang sama. Saat menunggu, kursi pemain yang tidak terhubung selama 60 detik dilepas. Host berpindah ke pemain berikutnya. Hadiah arena terhubung dengan identitas arena akun. Masuk kembali untuk mengambil rank dari server.
 
 ## Eksplorasi Atlas dan arena
-Di Map, tahan ←/→ atau A/D untuk berjalan. Tekan ↑, W, atau Spasi untuk melompat. Di ponsel gunakan tombol arah dan Lompat. Ketuk tanah untuk berjalan ke titik itu, atau pilih nama lokasi untuk berjalan ke sana. Jalur otomatis berhenti saat terhalang. Tekan Lompat agar perjalanan berlanjut. Dekati penanda quest lalu tekan E atau **Ambil**. Setiap tema mempunyai lokasi dan rintangan tersendiri, seperti lapak rempah dan peti di pasar, mata air dan batu pasir di oasis, serta perahu dan tong muatan di pelabuhan. Kamera mengikuti pemain. Quest buatan guru mendapat lokasi sesuai urutannya di wilayah tersebut.
+Di **Peta**, tahan WASD atau tombol panah untuk bergerak ke empat arah. Dua tombol bersamaan menghasilkan gerak diagonal. Spasi untuk melompat. Di ponsel, gunakan tombol arah atau ketuk tanah. Titik toska di minimap adalah pemain dan titik emas menunjukkan pos quest. Pilih kartu quest untuk berjalan otomatis menuju posnya. Tekan E atau **Ambil quest**, baca materi, lalu selesaikan latihan. Setiap quest memberi 50 XP pada penyelesaian pertama.
+
+Untuk database versi lama, aplikasi menambahkan empat wilayah ekspansi saat inisialisasi pertama. Map, ID quest, dan materi yang sudah pernah diubah guru tetap tersimpan.
 
 Dalam satu ruangan multiplayer, pemain dapat berkeliling dan melihat karakter teman sebelum mulai. Saat lomba dimulai, kunjungi pos 1–5 secara berurutan dan buka soal di tempatnya. Tombol **Jalan ke pos soal** membantu menavigasi. Waktu, jawaban, urutan finis, dan hadiah dikelola oleh server. Peta menyinkronkan posisi lewat API arena yang sama. Setelah memperbarui deployment, minta semua pemain memuat ulang game sebelum membuat ruangan baru.
 
 Untuk memperbarui instalasi lama, salin isi paket ke root repositori yang sudah terhubung dengan Vercel dan commit ke branch produksi. Pertahankan DATABASE_URL, TEACHER_ACCOUNT_IDS, dan ARENA_BACKEND_URL (untuk GitHub Pages) dari instalasi sebelumnya. Data akun, materi guru, dan progres memakai database yang sama.
 
 ## Studio Guru dan pilihan map multiplayer
-Di Studio Guru, pilih **Buat map** atau **Ubah map**, tentukan **Tema visual map**, lalu terbitkan. Pilih Desa, Pasar, Oasis, Kebun, Pelabuhan, atau Benteng. Pilihan ini mengatur latar, lokasi pengambilan quest, dan rintangan. Tema pembelajaran tetap dapat ditulis tersendiri.
+Di Studio Guru, pilih **Buat map** atau **Ubah map**, tentukan **Tema visual map**, lalu terbitkan. Pilih Desa, Pasar, Oasis, Kebun, Pelabuhan, Benteng, Kota, Gua, Lembah, atau Dungeon. Pilihan ini mengatur latar, lokasi pengambilan quest, dan dekorasi. Tema pembelajaran tetap dapat ditulis tersendiri.
 
 **Hapus map** menampilkan nama wilayah dan jumlah quest sebelum konfirmasi. Setelah dikonfirmasi, map dan materi quest ikut dihapus. XP serta skin dari quest yang sudah diselesaikan tetap dihitung. Pemain dapat memuat ulang untuk melihat perubahan. Jika seluruh map dihapus, guru dapat membuat map baru dari Studio Guru.
 
