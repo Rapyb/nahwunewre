@@ -1,0 +1,32 @@
+:root{--night:#193849;--panel:#244b60;--rim:#123043;--light:#46768a;--sun:#ffdc71}
+body{background:#172f3d;color:#f3f5df;font-family:"Trebuchet MS",Arial,sans-serif}
+header,main,footer,.bar{max-width:1210px}
+header{border:0;padding-block:15px 8px}
+.brand img{width:139px;height:auto;margin:0;image-rendering:auto}#playerInfo{color:#d9f4df}
+h1,h2,h3,.arenaBanner h1,.world h1,.box h2,.card h3,.label,.bar button,.gold,.worldName,.fittingTabs button{font-family:Pixel,"Trebuchet MS",sans-serif;font-weight:normal}
+h1,h2,h3{text-shadow:1px 2px #102e3e}
+button{background:#325e72;border:2px solid var(--rim);border-radius:4px;box-shadow:inset 0 2px #5c8392,0 2px #0d2939;color:#fffbe7}
+button:hover:enabled{background:#447589}
+.gold,.gold:hover:enabled{background:#afd858;color:#203920;border:2px solid #193b32;box-shadow:inset 0 3px #dff18b,inset 0 -3px #74a743,0 2px #102b35}
+.bar{gap:5px}.bar button{border:2px solid #19394a;background:#2c5264}.bar button.active{background:#b3d96b;color:#183b31;border:2px solid #152e3b}
+.box,.achievement,.fittingPreview,.fittingGallery,.card,dialog{background:var(--panel);border:2px solid var(--rim);border-radius:5px;box-shadow:inset 0 2px var(--light)}
+.box p,.card small,.lookCard small,footer{color:#d2e5dc}
+.lookCard{background:#2d5361}.lookStage{background:#43b8d0 url(desa-pagi.png) 28% 65%/cover;image-rendering:pixelated;border-bottom:5px solid #aeca69}
+.lookStage canvas{filter:drop-shadow(2px 2px 0 #244d54)}
+.fitting button[aria-pressed=true]{background:#375f4d;color:#f6ffd3;border-color:#d9ea82}.fittingTabs{row-gap:9px}
+input,.accountForm select{color:#fffde9;background:#173746;border:2px solid #102b3b;border-radius:3px;box-shadow:inset 0 2px #112e3c}
+.villageGate{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(292px,.92fr);border:4px solid #102d3c;border-radius:6px;overflow:hidden;box-shadow:0 5px #0b2636;background:var(--panel)}
+.villageScene{position:relative;isolation:isolate;overflow:hidden;min-height:355px;background:#4ab8ce}
+.villageScene:before{content:"";position:absolute;inset:0;z-index:-1;background:url(desa-pagi.png) center bottom/cover no-repeat;image-rendering:pixelated}
+.villageScene h1{position:absolute;top:11%;left:0;right:0;margin:0;text-align:center}
+.villageScene h1 img{width:76%;max-width:470px;height:auto}
+.worldName{position:absolute;bottom:5%;left:5%;margin:0;background:#533f32;color:#fff4c4;border:2px solid #2e312c;box-shadow:inset 0 2px #92724e,0 2px #393a31;padding:4px 10px;line-height:1.3}
+.gatePanel{border-left:4px solid var(--rim);box-shadow:inset 0 3px var(--light);padding:clamp(18px,2.8vw,35px);align-self:stretch}
+.gatePanel h2{font-size:clamp(23px,2.5vw,32px);color:var(--sun);margin:0 0 16px}
+.gatePanel #continue{border-top:2px solid #173849;margin-top:18px;padding-top:14px}.gatePanel button{margin:3px 5px 5px 0}
+.gatePanel .accountForm{gap:12px}.gatePanel .accountForm label span{font-weight:bold}
+.gatePanel .accountForm .gold{width:100%;min-height:43px;font-size:19px;margin:0}
+.gatePanel #continue span{margin-right:12px}.gatePanel input[type=checkbox]{accent-color:#aad85b}
+.guest header,.guest .bar{display:none}.guest main{padding-top:clamp(16px,8vh,80px)}
+.guest footer{margin-top:8px;border-color:#315263}.guest #notice:empty{display:none}
+@media(max-width:740px){.villageGate{grid-template-columns:minmax(0,1fr)}.villageScene{min-height:0;aspect-ratio:1.96}.villageScene h1{top:9%}.villageScene h1 img{width:65%}.gatePanel{border-left:0;border-top:4px solid var(--rim)}.guest main{padding-top:14px}.gatePanel h2{margin-bottom:10px}.bar button{padding:6px 9px}}

@@ -34,28 +34,15 @@ function portrait(i,gear=user?.gear||0,character=user?.character||0,accessory=us
 function show(title){panel.replaceChildren();let h=heading('h2',title);h.id='dialogTitle';panel.append(h);if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
 function view(){const route=location.hash.slice(1);return user&&(route!=='studio'||isTeacher)&&Object.hasOwn(menu,route)?route:'home'}
 function go(key){if(location.hash==='#'+key)render();else location.hash=key}
-function render(){const previousX=activeTrail?.pose().x; if(view()==='map' && activeTrail?.world===user?.world && previousX!=null)pos=previousX; activeTrail?.destroy();stopArena();const current=view();$('nav').replaceChildren();for(const [key,label] of Object.entries(menu)){if(key==='studio'&&!isTeacher)continue;let b=btn(label,()=>go(key),key===current?'active':'');b.disabled=!user&&key!=='home';if(key===current)b.setAttribute('aria-current','page');$('nav').append(b)}
+function render(){const previousX=activeTrail?.pose().x; if(view()==='map' && activeTrail?.world===user?.world && previousX!=null)pos=previousX; activeTrail?.destroy();stopArena();const current=view();document.body.classList.toggle('guest',!user);$('nav').replaceChildren();for(const [key,label] of Object.entries(menu)){if(key==='studio'&&!isTeacher)continue;let b=btn(label,()=>go(key),key===current?'active':'');b.disabled=!user&&key!=='home';if(key===current)b.setAttribute('aria-current','page');$('nav').append(b)}
  $('playerInfo').textContent=user?user.name+' · ✦ '+(user.done.length*50+(user.arenaXP||0))+' XP':'Atlas bahasa Arab';main.replaceChildren();({global:globalBoard,studio,home,karakter,skin:equipmentView,map:mapView,quest:journal,arena:arenaView})[current]();let el=document.createElement('p');el.id='notice';el.setAttribute('role','status');main.append(el)}
 function home(){
- main.innerHTML=`<section class="frontispiece">
- <div class="coverCopy"><span class="imprint">Atlas Nahwu</span><h1>Desa Alif</h1>
- <p>Dari kata pertama sampai kalimat utuh. Singgah di tiap pos dan pecahkan soal nahwu bersama karaktermu.</p>
- <button type="button" id="startTrail" class="gold"></button></div>
- <figure class="postcard"><div class="scenery"><div id="relicModel"></div></div>
- <figcaption><button type="button" id="prevRelic" aria-label="Perlengkapan sebelumnya">←</button><span id="relicLabel" aria-live="polite"></span><button type="button" id="nextRelic" aria-label="Perlengkapan berikutnya">→</button></figcaption></figure>
- </section><div class="twocol"><section class="box" id="login"></section><section class="box" id="continue"></section></div>`;
- const samples=[[3,25,0,13,'Excalibur & Sayap Naga Bara'],[16,26,5,14,'Katana Gerhana & Topeng Rubah'],[1,27,9,15,'Tongkat Pendar & Topeng Burung Hantu']];
- let selected=0;
- function flip(step){
-   selected=(selected+step+samples.length)%samples.length;
-   const [skin,gear,who,acc,label]=samples[selected];
-   $('relicModel').replaceChildren(portrait(skin,gear,who,acc));
-   $('relicLabel').textContent=label;
- }
- $('prevRelic').onclick=()=>flip(-1);$('nextRelic').onclick=()=>flip(1);flip(0);
- const area=$('login'),side=$('continue'),start=$('startTrail');
- start.textContent=user?'Buka peta →':'Mulai petualangan →';
- start.onclick=()=>{if(user)go('map');else{authHome(area,side,true);area.querySelector('input').focus()}};
+ main.innerHTML=`<div class="villageGate">
+   <section class="villageScene"><h1><img src="./nahwuquest-title.png" alt="NahwuQuest"></h1>
+   <p class="worldName">Desa Alif</p></section>
+   <div class="gatePanel"><section id="login"></section><section id="continue"></section></div>
+ </div>`;
+ const area=$('login'),side=$('continue');
  if(!user){authHome(area,side);return}
  area.append(heading('h2','Selamat datang, '+user.name),heading('p',user.done.filter(id=>lessons[id]).length+' dari '+lessons.filter(Boolean).length+' quest selesai'),btn('Jelajahi map →',()=>go('map'),'gold'),btn('Masuk lobi',()=>go('arena')),btn('Keluar akun',logout));
  if(isTeacher)area.append(btn('Buka Studio Guru',()=>go('studio')));

@@ -1,10 +1,10 @@
 # NahwuQuest — Atlas Nahwu dan Studio Guru
 
 ## Koleksi Desa Alif
-Gunakan panah di bawah ilustrasi beranda untuk mencoba tiga kombinasi. Di Perlengkapan, buka tab Aksesori atau Benda genggam untuk mencoba setiap item pada karakter sendiri. Topeng Rubah Senja tersedia dari awal. Tongkat Pendar, Topeng Burung Hantu, Sayap Naga Bara, Katana Gerhana, dan Excalibur terbuka setelah masing-masing 1, 3, 4, 6, dan 8 quest berbeda. Satu karakter dapat memakai satu aksesori dan satu benda genggam sekaligus.
+Di Perlengkapan, buka tab Aksesori atau Benda genggam untuk mencoba setiap item pada karakter sendiri. Topeng Rubah Senja tersedia dari awal. Tongkat Pendar, Topeng Burung Hantu, Sayap Naga Bara, Katana Gerhana, dan Excalibur terbuka setelah masing-masing 1, 3, 4, 6, dan 8 quest berbeda. Satu karakter dapat memakai satu aksesori dan satu benda genggam sekaligus.
 
 ## Mulai bermain
-Buka Beranda → Daftar akun. Pilih nama pengguna untuk masuk, kata sandi minimal 8 karakter, dan nama karakter yang tampil di game. Pilihan **Tetap masuk di perangkat ini** menyimpan sesi hingga 30 hari. Di komputer bersama gunakan **Keluar akun** setelah bermain. Masuk kembali dengan nama pengguna dan kata sandi yang sama dari perangkat lain untuk melanjutkan. Mengganti nama karakter tidak mengubah nama pengguna.
+Buka layar masuk → Daftar akun. Pilih nama pengguna untuk masuk, kata sandi minimal 8 karakter, dan nama karakter yang tampil di game. Pilihan **Tetap masuk di perangkat ini** menyimpan sesi hingga 30 hari. Di komputer bersama gunakan **Keluar akun** setelah bermain. Masuk kembali dengan nama pengguna dan kata sandi yang sama dari perangkat lain untuk melanjutkan. Mengganti nama karakter tidak mengubah nama pengguna.
 
 ## Membawa data lama
 Daftar dari browser, perangkat, dan alamat situs tempat profil lama dimainkan. Pada formulir Daftar pilih **Progres awal → Impor profil lokal**. Periksa nama karakter, lalu daftar. Quest, langkah latihan, skin, wilayah, dan identitas arena lama yang tersedia ikut dibawa. Rank lama membutuhkan database arena yang sama. Profil lama tanpa password adalah data lokal yang dapat dipilih oleh pengguna perangkat tersebut. Impor dilakukan ketika membuat akun.

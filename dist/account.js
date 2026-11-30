@@ -65,9 +65,8 @@ function fieldInput(parent, label, value='', props={}) {
 }
 function authHome(area, side, register=false) {
   area.replaceChildren(heading('h2',register?'Buat akun':'Masuk bermain'));
-  side.replaceChildren(heading('h2',register?'Sudah punya akun?':'Baru di NahwuQuest?'),
-    heading('p',register?'Masuk untuk melanjutkan petualanganmu.':'Simpan progres dan lanjutkan quest dari perangkat lain.'),
-    btn(register?'Masuk':'Daftar akun',()=>authHome(area,side,!register)));
+  side.replaceChildren(heading('span',register?'Sudah punya akun?':'Pemain baru?'),
+    btn(register?'Masuk':'Daftar akun',()=>{authHome(area,side,!register);area.querySelector('input').focus()}));
   const form=document.createElement('form'); form.className='accountForm'; area.append(form);
   const login=fieldInput(form,'Nama pengguna','',{required:true,maxLength:48,autocomplete:'username'});
   const pass=fieldInput(form,'Kata sandi','',{type:'password',required:true,minLength:register?8:1,maxLength:128,autocomplete:register?'new-password':'current-password'});
