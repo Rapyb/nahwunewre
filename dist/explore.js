@@ -39,8 +39,9 @@ function explore(host,{theme,stops,name,skin,initial=64,enter,allowed=()=>true})
   const viewport=document.createElement('div'),stage=document.createElement('div');
   viewport.className='trailView';viewport.tabIndex=0;viewport.setAttribute('aria-label','Peta eksplorasi '+name);
   stage.className='trailStage';stage.style.width=width+'px';viewport.append(stage);
-  const sky=document.createElement('canvas');sky.width=480;sky.height=128;landscape(theme,sky);
-  stage.style.backgroundImage='url('+sky.toDataURL()+')';
+  const mapArt=['desa','pasar','oasis','kebun','dermaga','benteng'][theme];
+  viewport.style.setProperty('--scenery',`url("./maps/${mapArt}.png")`);
+  viewport.style.setProperty('--ground',`url("./maps/${mapArt}-tanah.png")`);
   const controls=document.createElement('div');controls.className='trailControls';
   const prompt=heading('p','');host.append(viewport,controls,prompt);
   const nodes=stops.map((s,i)=>{

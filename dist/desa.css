@@ -30,3 +30,10 @@ input,.accountForm select{color:#fffde9;background:#173746;border:2px solid #102
 .guest header,.guest .bar{display:none}.guest main{padding-top:clamp(16px,8vh,80px)}
 .guest footer{margin-top:8px;border-color:#315263}.guest #notice:empty{display:none}
 @media(max-width:740px){.villageGate{grid-template-columns:minmax(0,1fr)}.villageScene{min-height:0;aspect-ratio:1.96}.villageScene h1{top:9%}.villageScene h1 img{width:65%}.gatePanel{border-left:0;border-top:4px solid var(--rim)}.guest main{padding-top:14px}.gatePanel h2{margin-bottom:10px}.bar button{padding:6px 9px}}
+.trailView{border:3px solid #123345;border-radius:4px;background:#91c4bf;box-shadow:0 4px #0e2836}
+.trailStage{background-image:none}
+.trailStage::before,.trailStage::after{content:"";position:absolute;left:0;right:0;pointer-events:none;image-rendering:pixelated}
+.trailStage::before{top:0;bottom:15%;background:var(--scenery) left bottom/auto 100% repeat-x}
+.trailStage::after{top:85%;bottom:0;background:var(--ground) left top/192px 192px repeat}
+.trailBarrier,.trailSite{z-index:1}.trailSite span{font:15px/1.35 Pixel,sans-serif;background:#264c57;color:#fff1bf;border:2px solid #132e3c;box-shadow:inset 0 2px #50828a}
+.trailActor small{background:#1d3848;color:#fff5ca;border-color:#608788}

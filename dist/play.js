@@ -89,14 +89,10 @@ function equipmentView(){
     refreshPreview();
     [...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',groups[i]===current));
     grid.replaceChildren();
-    const ids=current.names.map((_,i)=>i);
-    const firstNew=current.key==='gear'?relicGear:current.key==='accessory'?relicAccessory:Infinity;
-    ids.sort((a,b)=>Number(b>=firstNew)-Number(a>=firstNew));
-    ids.forEach(i=>{
-      const label=current.names[i];
+    current.names.forEach((label,i)=>{
       const tile=btn('',()=>{
         draft[current.key]=i;
-        [...grid.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===ids[j]));
+        [...grid.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
         refreshPreview();
       },'lookCard');
       const need=current.needs[i];
