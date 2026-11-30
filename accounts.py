@@ -24,17 +24,25 @@ def schema(db):
         seed = Path(__file__).with_name("catalog.json").read_text()
         db.execute("INSERT INTO catalog VALUES (1,?,0)", (seed,))
         db.execute("INSERT INTO atlas_versions VALUES (1)")
-    elif not db.execute("SELECT id FROM atlas_versions WHERE id=1").fetchone():
-        existing, rev = catalog(db)
-        next_id = 1 + max((q for w in existing for q in [*w.get("retired", []), *(a["id"] for a in w["quests"])]), default=-1)
-        for chapter in json.loads(Path(__file__).with_name("catalog.json").read_text())[6:]:
-            chapter["key"] = len(existing)
-            for quest in chapter["quests"]:
-                quest["id"] = next_id
-                next_id += 1
-            existing.append(chapter)
-        db.execute("UPDATE catalog SET body=?,revision=? WHERE id=1", (json.dumps(existing), rev+1))
-        db.execute("INSERT INTO atlas_versions VALUES (1)")
+    if not db.execute("SELECT id FROM atlas_versions WHERE id=2").fetchone():
+        entries, revision = catalog(db)
+        seed = json.loads(Path(__file__).with_name("catalog.json").read_text())
+        expanded = db.execute("SELECT id FROM atlas_versions WHERE id=1").fetchone()
+        next_id = 1 + max((i for w in entries for i in [*w.get("retired", []), *(q["id"] for q in w["quests"])]), default=-1)
+        for title, dest in zip(("Kota Madinah", "Gua Kristal", "Lembah Embun", "Dungeon Naskah"), (1, 2, 3, 5)):
+            if dest >= len(entries) or entries[dest].get("deleted"):
+                continue
+            source = next((w for w in entries[6:] if w.get("title")==title and not w.get("deleted")), None)
+            if source:
+                entries[dest]["quests"].extend(source["quests"])
+                source.update(deleted=True, quests=[], redirect=entries[dest]["key"])
+            elif not expanded:
+                for quest in seed[dest]["quests"][3:]:
+                    quest["id"] = next_id
+                    next_id += 1
+                    entries[dest]["quests"].append(quest)
+        db.execute("UPDATE catalog SET body=?, revision=? WHERE id=1", (json.dumps(entries), revision+1))
+        db.execute("INSERT INTO atlas_versions VALUES (2)")
 
 
 def check(condition, message):
@@ -87,6 +95,7 @@ def valid_profile(p, worlds):
     visible = active_worlds(worlds)
     active_ids = {q["id"] for w in visible for q in w["quests"]}
     key = p.get("worldKey", p.get("world", 0))
+    key = next((w["redirect"] for w in worlds if w["key"] == key and "redirect" in w), key)
     world = next((i for i,w in enumerate(visible) if w["key"] == key), 0)
     return dict(name=field(p.get("name"), 24), done=done,
                 steps={str(i): n for i in active_ids if type(n := steps.get(str(i))) is int

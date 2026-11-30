@@ -3,6 +3,7 @@ const localKey='nahwuquest-chronicle-solo';
 function startLocal(){
   let profile;try{profile=JSON.parse(localStorage.getItem(localKey))}catch{}
   user=profile?.local?profile:{local:true,id:'solo',name:'Petualang',character:0,skin:0,gear:0,accessory:0,world:0,worldKey:0,steps:{},done:[]};
+  if(user.worldKey>=6 && user.worldKey<=9)user.worldKey=[1,2,3,5][user.worldKey-6];
   setCatalog({worlds:starterWorlds,version:0});
   localStorage.setItem(localKey,JSON.stringify(user));
 }
@@ -15,6 +16,10 @@ const fieldColors=[
   ['#9ecfc5','#ecd99f','#729781'],['#edb779','#f5dc9f','#c5926f'],['#8fd0d8','#e9d6a3','#b7a376'],['#9cc8ab','#e3df9e','#64866d'],['#83b9ca','#e2c99d','#718f9a'],['#a1adbf','#dacfaf','#859398'],['#85c4cb','#e6cf9f','#7296a1'],['#41455c','#8a91aa','#5a596f'],['#a5c5d0','#e6dcb6','#739489'],['#675d7c','#bc98a2','#6b6077']
 ];
 function scenicCard(theme){
+  if(atlasTiles[theme]){
+    const picture=new Image();picture.src='./maps/'+atlasTiles[theme]+'.png';picture.alt='';
+    picture.style.cssText='width:100%;height:100%;object-fit:cover;image-rendering:pixelated';return picture;
+  }
   const c=document.createElement('canvas');c.width=660;c.height=265;c.setAttribute('aria-hidden','true');const g=c.getContext('2d');
   const [sky,haze,mount]=fieldColors[theme],terrain=provinces[theme][0],kinds=provinces[theme][2].split(' ');
   let grad=g.createLinearGradient(0,0,0,240);grad.addColorStop(0,sky);grad.addColorStop(1,haze);g.fillStyle=grad;g.fillRect(0,0,660,265);

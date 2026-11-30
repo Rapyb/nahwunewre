@@ -1,4 +1,8 @@
 'use strict';
+const atlasTiles=['desa','pasar','oasis','kebun','dermaga','benteng'];
+const terrainImages=atlasTiles.map(name=>{
+  const image=new Image();image.src='./maps/'+name+'-tanah.png';return image;
+});
 const provinces = [
   ['#a9bc80','#dbca9c','house tree flower fountain'],['#c8ae81','#e2cda9','stall house palm tower'],
   ['#d7c284','#f2deac','palm fountain rock stall'],['#90b679','#d5cba0','tree flower house palm'],
@@ -21,6 +25,17 @@ function journey(host,{theme,stops,name,skin,initial=160,initialY=330,positions,
   const clamp=(a,l,h)=>Math.min(h,Math.max(l,a));
   const geo=document.createElement('canvas');geo.width=width;geo.height=height;
   const land=geo.getContext('2d');land.fillStyle=ground;land.fillRect(0,0,width,height);
+  const terrain=terrainImages[theme];
+  if(terrain){
+    // Draw beneath the painted landscape so roads and structures stay crisp.
+    land.clearRect(0,0,width,height);
+    function texture(){
+      land.save();land.globalCompositeOperation='destination-over';land.globalAlpha=.46;
+      land.fillStyle=land.createPattern(terrain,'repeat');land.fillRect(0,0,width,height);
+      land.restore();
+    }
+    if(terrain.complete&&terrain.naturalWidth)texture();else terrain.addEventListener('load',texture,{once:true});
+  }
   function ellipse(g,x,y,rx,ry,color){g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill()}
   for(let i=0;i<500;i++)ellipse(land,random()*width,random()*height,20+random()*75,10+random()*36,i%2?'#fff6bd0e':'#293b4610');
   const roads=[];
@@ -49,10 +64,27 @@ function journey(host,{theme,stops,name,skin,initial=160,initialY=330,positions,
   for(let i=0;i<width*height/180;i++){
     const a=random()*width,b=random()*height;ellipse(land,a,b,1+random()*3,1+random(),i%2?'#fff5ca42':'#253a3520')
   }
+  const districts=[
+    ['Desa penyalin',['house','house','stall','tree']],
+    ['Kota Madinah',['tower','house','fountain','stall']],
+    ['Gua Kristal',['cave','crystal','rock','torch']],
+    ['Lembah Embun',['rock','tree','flower','tree']],
+    ['Kampung nelayan',['house','boat','stall','palm']],
+    ['Dungeon Naskah',['ruin','cave','torch','tower']]
+  ];
+  const [district,features]=districts[theme]||districts[0];
+  const centers=[{x:460,y:200},{x:width*.52,y:630},{x:width-450,y:1060}];
   const scenery=[];
+  for(const [i,c] of centers.entries()){
+    ellipse(land,c.x,c.y,168,78,['#b6a47c','#b7aa91','#998c96','#9caf77','#b6ab85','#968b91'][theme]||ground);
+    path([[c.x,c.y+20],[c.x,[340,775,1190][i]]],36);
+    for(const [j,[dx,dy]] of [[-95,12],[0,-28],[80,6],[130,40]].entries()){
+      scenery.push({x:c.x+dx,y:c.y+dy,type:features[j],size:j===1?1.25:.87});
+    }
+  }
   for(let row=0;row<8;row++)for(let col=0;col<Math.ceil(width/155);col++){
     const a=55+col*155+random()*70,b=80+row*195+random()*60;
-    if([340,775,1190].some(v=>Math.abs(v-b)<78)||anchors.some(p=>Math.hypot(p.x-a,p.y-b)<135))continue;
+    if(centers.some(c=>Math.abs(c.x-a)<190&&Math.abs(c.y-b)<110)||[340,775,1190].some(v=>Math.abs(v-b)<78)||anchors.some(p=>Math.hypot(p.x-a,p.y-b)<135))continue;
     const type=types[Math.floor(random()*types.length)],size=.72+random()*.58;
     scenery.push({x:a,y:b,type,size});
   }
@@ -62,7 +94,50 @@ function journey(host,{theme,stops,name,skin,initial=160,initialY=330,positions,
   function stamp(type){if(!stamps.has(type)){const c=document.createElement('canvas');c.width=220;c.height=210;drawScenery(c.getContext('2d'),type,104,172,1);stamps.set(type,c)}return stamps.get(type)}
   const locals=anchors.map((p,i)=>({x:p.x-29,y:p.y-8,img:portrait([1,2,5][i%3],0,(theme+i+1)%characters.length,0)}));
   const mine=portrait(skin), peers=new Map(),events=new AbortController(),opt={signal:events.signal};
-  function goTo(p){if(p){target={x:clamp(p.x,22,width-22),y:clamp(p.y,35,height-16)};view.focus({preventScroll:true})}}
+  const footprint={house:52,tower:36,cave:53,rock:31,ruin:44,stall:45,tree:13,palm:12,boat:47,fountain:46,torch:8,crystal:29};
+  const solids=scenery.filter(p=>footprint[p.type]).map(p=>({
+    x:p.x,y:p.y-7*p.size,rx:footprint[p.type]*p.size+6,ry:(['house','cave','tower','ruin','fountain'].includes(p.type)?25:14)*p.size+4
+  }));
+  function free(a,b){
+    if([2,4,8].includes(theme)&&[[width*.32,550,180,83],[width*.72,980,238,94]].some(([cx,cy,rx,ry])=>
+      Math.abs(b-cy)>10&&((a-cx)/rx)**2+((b-cy)/ry)**2<1))return false;
+    return !solids.some(p=>Math.abs(a-p.x)<p.rx && Math.abs(b-p.y)<p.ry)}
+  function clearLine(a,b,c,d){
+    const n=Math.max(1,Math.ceil(Math.hypot(c-a,d-b)/5));
+    for(let i=1;i<=n;i++)if(!free(a+(c-a)*i/n,b+(d-b)*i/n))return false;
+    return true;
+  }
+  const cells=[], grid=new Map(),stride=24;
+  for(let j=36;j<=height-16;j+=stride)for(let i=24;i<=width-22;i+=stride){
+    if(free(i,j)){const cell={x:i,y:j};grid.set(i+','+j,cell);cells.push(cell)}
+  }
+  function nearest(a,b,visible=false){
+    let best=null,dist=Infinity;
+    for(const c of cells){const n=(a-c.x)**2+(b-c.y)**2;if(n<dist&&(!visible||clearLine(a,b,c.x,c.y))){dist=n;best=c}}
+    return best;
+  }
+  if(!free(x,y)){const c=nearest(x,y);x=c.x;y=c.y}
+  let route=[];
+  function goTo(p){
+    if(!p)return;
+    view.focus({preventScroll:true});route=[];target=null;
+    const aim={x:clamp(p.x,22,width-22),y:clamp(p.y,35,height-16)};
+    if(clearLine(x,y,aim.x,aim.y)){target=aim;return}
+    const start=nearest(x,y,true),end=nearest(aim.x,aim.y,free(aim.x,aim.y));
+    if(!start||!end)return;
+    const queue=[start],prev=new Map([[start,null]]);
+    for(let i=0;i<queue.length&&!prev.has(end);i++){
+      const c=queue[i];
+      for(const [dx,dy] of [[stride,0],[-stride,0],[0,stride],[0,-stride]]){
+        const n=grid.get((c.x+dx)+','+(c.y+dy));
+        if(n&&!prev.has(n)&&clearLine(c.x,c.y,n.x,n.y)){prev.set(n,c);queue.push(n)}
+      }
+    }
+    if(!prev.has(end))return;
+    if(free(aim.x,aim.y))route.push(aim);
+    for(let c=end;c;c=prev.get(c))route.push(c);
+    target=route.pop();
+  }
   function near(){return anchors.findIndex((p,i)=>allowed(i)&&Math.hypot(x-p.x,y-p.y)<92)}
   function interact(){const i=near();if(i>=0)enter(i)}
   const pad=heading('div','');pad.className='directionPad';strip.append(pad);
@@ -89,16 +164,17 @@ function journey(host,{theme,stops,name,skin,initial=160,initialY=330,positions,
   function tick(now){
     const dt=Math.min(.05,(now-last)/1000);last=now;if(dialog.open)clear();
     let dx=Number(keys.has('d'))-Number(keys.has('a')),dy=Number(keys.has('s'))-Number(keys.has('w')),step=dt*310;
-    if(target){dx=target.x-x;dy=target.y-y;step=Math.min(step,Math.hypot(dx,dy));if(Math.hypot(dx,dy)<1)target=null}
-    const mag=Math.hypot(dx,dy)||1;x=clamp(x+step*dx/mag,22,width-22);y=clamp(y+step*dy/mag,35,height-16);air=Math.max(0,air-dt);
+    if(target){dx=target.x-x;dy=target.y-y;step=Math.min(step,Math.hypot(dx,dy));if(Math.hypot(dx,dy)<1)target=route.pop()||null}
+    const mag=Math.hypot(dx,dy)||1;const nx=clamp(x+step*dx/mag,22,width-22),ny=clamp(y+step*dy/mag,35,height-16);if(clearLine(x,y,nx,ny)){x=nx;y=ny}else{if(clearLine(x,y,nx,y))x=nx;if(clearLine(x,y,x,ny))y=ny;}air=Math.max(0,air-dt);
     const w=view.clientWidth,h=view.clientHeight;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
     camX=clamp(x-w*.48,0,Math.max(0,width-w));camY=clamp(y-h*.55,0,Math.max(0,height-h));
-    ctx.setTransform(1,0,0,1,-camX,-camY);ctx.drawImage(geo,0,0);
+    ctx.setTransform(1,0,0,1,-camX,-camY);ctx.fillStyle=ground;ctx.fillRect(camX,camY,w,h);ctx.drawImage(geo,0,0);
     const visible=scenery.filter(p=>p.x>camX-150&&p.x<camX+w+150&&p.y>camY-50&&p.y<camY+h+210).map(p=>({y:p.y,draw:()=>ctx.drawImage(stamp(p.type),p.x-104*p.size,p.y-172*p.size,220*p.size,210*p.size)}));
     for(const p of locals)visible.push({y:p.y,draw:()=>ctx.drawImage(p.img,p.x-35,p.y-52,70,55)});
     for(const p of peers.values())visible.push({y:p.y,draw:()=>actor(p.img,p.x,p.y,p.name,0)});
     visible.push({y,draw:()=>actor(mine,x,y,user.name,air?Math.sin(air/.55*Math.PI)*42:(dx||dy)?Math.abs(Math.sin(now/115))*3:0)});
     visible.sort((a,b)=>a.y-b.y).forEach(p=>p.draw());
+    tag(district,centers[0].x,centers[0].y-142,"#ffdf99");
     for(const [i,p] of anchors.entries())tag((mark===i?'◆ ':'✦ ')+(i+1)+' · '+siteAt(theme,i)[0],p.x,p.y-112,i===mark?'#92fbea':'#ffe391');
     ctx.setTransform(1,0,0,1,0,0);
     const mw=Math.min(135,w*.26),mh=mw*height/width,mx=w-mw-12,my=12;

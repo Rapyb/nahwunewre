@@ -73,16 +73,32 @@ function drawEquipment(canvas,skin,gear,character=0,accessory=0,frame=0){
   const r=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
   g.clearRect(0,0,canvas.width,canvas.height);
   if(accessory===relicAccessory)dragonWings(g,cx,y,frame*Math.PI/12);
-  // Boots and legs stay on the same ground line for tall and short avatars.
-  for(const foot of [x+2,x+w-6]){r(foot,hip-1,4,legs,ink);r(foot-1,base-2,6,2,'#5e463b')}
-  r(cx-5,head,10,10,tone);r(cx-6,head+4,12,3,tone);
-  // Hair coordinates are relative to the head, so every cut follows its body.
-  for(const [dx,dy,width,height] of haircuts[hair]){
-    r(cx+dx,head+dy,width,height,hairColor);
+  const patch=(ox,oy,rows,palette)=>rows.forEach((row,j)=>[...row].forEach((v,k)=>{
+    if(palette[v])r(ox+k,oy+j,1,1,palette[v]);
+  }));
+  // Three-quarter stance with staggered boots and folded cloth at the knee.
+  for(const [dx,rise] of [[2,0],[w-6,-1]]){
+    const bx=x+dx;
+    r(bx,hip-1,4,legs-2,ink);r(bx+1,hip,2,legs-4,'#73616a');
+    patch(bx-1,base-6+rise,['.dddd.','.dghd.','.dggd.','.dhggd','dgghhd','dddddd'],
+      {d:ink,g:'#865641',h:'#d19b65'});
   }
-  r(cx-2,head+4,1,2,ink);r(cx+3,head+4,1,2,ink);r(cx,head+8,3,1,'#915e53');
-  r(x,y,w,body,ink);r(x+1,y+1,w-2,body-2,color);
-  for(const arm of [x-2,x+w-1]){r(arm,y+2,4,body-6,color);r(arm,y+body-4,3,4,tone)}
+  patch(cx-6,head-2,['...rrrrrr...','..rttttttr..','.rtttllltsr.','.rttlllltsr.','rttlllllltsr','rttlllllltsr','.ttllllllts.','..tsllllts..','...tlllts...','....stts....','.....tt.....'],
+    {r:ink,t:tone,l:tone,s:'#ad715d'});
+  for(const [dx,dy,width,height] of haircuts[hair])r(cx+dx,head+dy,width,height,hairColor);
+  r(cx-4,head-2,6,1,'#ffffff48');r(cx-4,head-1,2,1,'#ffffff60');r(cx+2,head,2,2,hairColor);
+  for(const eye of [-3,2]){r(cx+eye,head+3,3,1,ink);r(cx+eye,head+4,2,2,'#695257');r(cx+eye,head+4,1,1,'#fff2d4')}
+  r(cx+1,head+7,2,1,'#ae7060');
+  // Shaped shoulders, tapered waist, shaded sleeves and cuffs.
+  for(let j=0;j<body;j++){
+    const inset=j===0?3:j<3?1:j>body/2&&j<body-4?2:1;
+    r(x+inset,y+j,w-2*inset,1,ink);r(x+inset+1,y+j,w-2*inset-2,1,color);
+    r(x+w-inset-3,y+j,2,1,'#392d485a');
+  }
+  for(const arm of [x-2,x+w-1]){
+    r(arm,y+3,4,body-6,ink);r(arm,y+3,3,body-7,color);
+    r(arm,y+3,3,1,'#ffffff65');r(arm,hip-6,3,2,'#b88d62');r(arm,hip-4,3,3,tone);
+  }
   if(cut==='armor'){r(x-3,y,6,4,'#9da5b4');r(x+w-3,y,6,4,'#9da5b4');for(let i=4;i<body-2;i+=4)r(x+2,y+i,w-4,1,white)}
   if(cut==='hood'){r(cx-6,head,2,9,color);r(cx+5,head,2,9,color);r(cx-5,head-2,10,2,color);r(cx-3,y+2,1,5,white);r(cx+2,y+2,1,5,white);r(cx-3,hip-5,7,2,ink)}
   if(cut==='tie'){r(cx-4,y,8,2,white);r(cx,y+2,2,6,'#9c4c4b');r(x,hip-4,w,3,'#49556b')}
@@ -94,6 +110,10 @@ function drawEquipment(canvas,skin,gear,character=0,accessory=0,frame=0){
   if(cut==='helmet'){r(cx-6,head-2,13,2,color);r(cx-6,head,2,9,color);r(cx+5,head,2,9,color);r(x+2,y+5,5,4,'#687386')}
   if(cut==='sport'){r(x,y,w,2,white);r(cx-1,y+5,4,1,white);r(cx+2,y+6,1,4,white)}
   if(cut==='hat'){r(x,y+2,w,2,'#785d50');r(cx,y+3,2,6,white);r(x-1,hip-2,w+2,3,color)}
+  if(['robe','jacket','armor','hat'].includes(cut)){
+    r(x+1,hip-5,w-2,2,'#6c4941');r(cx,hip-5,3,2,'#e7b765');
+    r(x+2,hip-4,4,3,'#996746');r(x+3,hip-4,2,1,'#e4b17b');
+  }
   if(accessory===1){ // Necklace with an amber pendant
     r(cx-4,y,2,2,white);r(cx+3,y,2,2,white);r(cx-2,y+2,5,1,white);r(cx,y+3,2,3,'#efac42');
   }

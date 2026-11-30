@@ -2,7 +2,7 @@
 
 Pilih **Mulai petualangan** untuk langsung menjelajah dalam mode solo. Progres solo disimpan pada browser dan alamat situs yang sama. Tombol **Masuk akun** membuka layanan akun kelas, arena, serta peringkat bersama. Progres solo dan progres akun disimpan terpisah.
 
-Atlas memuat 30 quest di 10 wilayah. Empat wilayah baru adalah Kota Madinah, Gua Kristal, Lembah Embun, dan Dungeon Naskah. Buku Karakter menampilkan kisah karakter, pakaian aktif, dan progres.
+Atlas memuat 30 quest di enam wilayah awal. Pasar mencakup Kota Madinah, Oasis mencakup Gua Kristal, Kebun mencakup Lembah Embun, dan Menara mencakup Dungeon Naskah. Buku Karakter menampilkan kisah karakter, pakaian aktif, dan progres.
 
 Untuk mencoba secara lokal, jalankan `python3 server.py` di folder ini dan buka `http://localhost:8000`. Mode solo juga bisa dijalankan dengan membuka `dist/index.html` melalui server berkas statis.
 
@@ -44,7 +44,7 @@ Muat ulang halaman lobi untuk melanjutkan balapan pada browser dan profil yang s
 ## Eksplorasi Atlas dan arena
 Di **Peta**, tahan WASD atau tombol panah untuk bergerak ke empat arah. Dua tombol bersamaan menghasilkan gerak diagonal. Spasi untuk melompat. Di ponsel, gunakan tombol arah atau ketuk tanah. Titik toska di minimap adalah pemain dan titik emas menunjukkan pos quest. Pilih kartu quest untuk berjalan otomatis menuju posnya. Tekan E atau **Ambil quest**, baca materi, lalu selesaikan latihan. Setiap quest memberi 50 XP pada penyelesaian pertama.
 
-Untuk database versi lama, aplikasi menambahkan empat wilayah ekspansi saat inisialisasi pertama. Map, ID quest, dan materi yang sudah pernah diubah guru tetap tersimpan.
+Untuk database versi lama, aplikasi menggabungkan quest empat wilayah ekspansi bawaan ke wilayah induk saat inisialisasi. Map, ID quest, dan materi yang sudah pernah diubah guru tetap tersimpan.
 
 Dalam satu ruangan multiplayer, pemain dapat berkeliling dan melihat karakter teman sebelum mulai. Saat lomba dimulai, kunjungi pos 1–5 secara berurutan dan buka soal di tempatnya. Tombol **Jalan ke pos soal** membantu menavigasi. Waktu, jawaban, urutan finis, dan hadiah dikelola oleh server. Peta menyinkronkan posisi lewat API arena yang sama. Setelah memperbarui deployment, minta semua pemain memuat ulang game sebelum membuat ruangan baru.
 

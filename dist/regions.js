@@ -9,6 +9,10 @@ const regionSites=[
   [['Gerbang benteng','gate'],['Ruang naskah','shelf'],['Menara pengamatan','tower']]
 ];
 regionSites.push([['Alun-alun','pavilion'],['Menara jam','tower'],['Pos penjaga','gate']],[['Galeri kristal','spring'],['Mata air','well'],['Lorong lentera','beacon']],[['Pohon tua','palm'],['Pondok fajar','nursery'],['Gerbang lembah','gate']],[['Gerbang segel','gate'],['Arsip bawah tanah','shelf'],['Ruang kunci','tower']]);
+regionSites[1].push(...regionSites[6]);
+regionSites[2].push(...regionSites[7]);
+regionSites[3].splice(3,0,...regionSites[8]);
+regionSites[5].push(...regionSites[9]);
 function siteAt(theme,index){const row=regionSites[theme];return row[index%row.length]}
 const barriers=[
   ['batu jalan','rock'],['peti dagangan','crate'],['batu pasir','sand'],
